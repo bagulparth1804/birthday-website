@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Not yet cutie… 🤫</title>
+<style>
+:root{--bg:#0d080b;--pink:#ed9bb6;--soft:#f8d7e1;--white:#fff5f7;--muted:rgba(248,215,225,.62);--glass:rgba(22,8,15,.68);--line:rgba(237,155,182,.20)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white)}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;font-family:Georgia,"Times New Roman",serif;background:
+radial-gradient(circle at 50% 42%,rgba(226,126,158,.16),transparent 25%),
+radial-gradient(circle at 15% 75%,rgba(177,82,122,.10),transparent 30%),
+radial-gradient(circle at 85% 20%,rgba(244,165,192,.06),transparent 25%),#0d080b}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.45) 100%)}
+.shell{width:min(92vw,520px);padding:30px 20px;text-align:center;position:relative;z-index:1}
+.heart{font-size:25px;color:var(--pink);opacity:.9;margin-bottom:22px;animation:pulse 2.8s ease-in-out infinite}
+.kicker{font:11px/1.4 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,220,230,.55);margin-bottom:15px}
+h1{font-size:clamp(32px,9vw,52px);font-weight:400;line-height:1.08;margin:0;color:var(--white)}
+.sub{margin:14px auto 0;max-width:360px;font-size:15px;line-height:1.65;color:var(--muted)}
+.countdown{margin:30px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:430px}
+.unit{padding:14px 5px;border:1px solid var(--line);border-radius:16px;background:rgba(237,155,182,.06);box-shadow:inset 0 0 25px rgba(237,155,182,.025)}
+.num{font:500 clamp(22px,7vw,34px)/1 Arial,sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+.label{margin-top:6px;font:9px/1 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,220,230,.45)}
+.lock{display:none;margin:28px auto 0;width:min(100%,390px);padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lock.show{display:block;animation:rise .7s cubic-bezier(.22,.61,.36,1) both}
+.lock h2{font-size:25px;font-weight:400;margin:0 0 8px}.lock p{font-size:14px;color:var(--muted);margin:0 0 17px}
+input{width:100%;height:50px;border:1px solid rgba(237,155,182,.28);border-radius:14px;background:rgba(255,255,255,.035);color:var(--white);text-align:center;font:16px Arial,sans-serif;outline:none;padding:0 14px}input:focus{border-color:rgba(237,155,182,.7);box-shadow:0 0 0 3px rgba(237,155,182,.08)}
+button{margin-top:11px;width:100%;height:50px;border:1px solid rgba(237,155,182,.35);border-radius:14px;background:rgba(237,155,182,.12);color:var(--soft);font:600 13px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}button:active{transform:scale(.99)}
+.error{min-height:20px;margin-top:10px;color:#f3a9be;font:12px Arial,sans-serif}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.72}50%{transform:scale(1.08);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:380px){.shell{padding:24px 15px}.countdown{gap:5px}.unit{padding:12px 3px}.label{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell" aria-live="polite">
+  <div class="heart">♡</div>
+  <div class="kicker">A little surprise is waiting</div>
+  <section id="waiting">
+    <h1>Not yet cutie… 🤫</h1>
+    <p class="sub">Some things are worth waiting for. Just a little longer. ❤️</p>
+    <div class="countdown" aria-label="Countdown">
+      <div class="unit"><div class="num" id="days">00</div><div class="label">Days</div></div>
+      <div class="unit"><div class="num" id="hours">00</div><div class="label">Hours</div></div>
+      <div class="unit"><div class="num" id="minutes">00</div><div class="label">Minutes</div></div>
+      <div class="unit"><div class="num" id="seconds">00</div><div class="label">Seconds</div></div>
+    </div>
+  </section>
+  <section class="lock" id="lock" aria-hidden="true">
+    <h2>Okay cutie… 🤫</h2>
+    <p>One last little secret before you can enter.</p>
+    <input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter the secret code" aria-label="Secret code">
+    <button id="unlock" type="button">UNLOCK ❤️</button>
+    <div class="error" id="error"></div>
+  </section>
+</main>
+<script>
+const target = new Date('2026-08-22T00:10:00+05:30').getTime();
+const correctCode = 'Ihatepiyush';
+const waiting = document.getElementById('waiting');
+const lock = document.getElementById('lock');
+const code = document.getElementById('code');
+const error = document.getElementById('error');
+const parts = {days:document.getElementById('days'),hours:document.getElementById('hours'),minutes:document.getElementById('minutes'),seconds:document.getElementById('seconds')};
+function openSite(){ window.location.replace('index.html'); }
+function showLock(){
+  waiting.style.display='none';
+  lock.classList.add('show');
+  lock.setAttribute('aria-hidden','false');
+  setTimeout(()=>code.focus(),80);
+}
+function tick(){
+  const diff=target-Date.now();
+  if(diff<=0){showLock();return true;}
+  const s=Math.floor(diff/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=s%60;
+  parts.days.textContent=String(d).padStart(2,'0');
+  parts.hours.textContent=String(h).padStart(2,'0');
+  parts.minutes.textContent=String(m).padStart(2,'0');
+  parts.seconds.textContent=String(sec).padStart(2,'0');
+  return false;
+}
+if(new URLSearchParams(location.search).get('preview')==='1') openSite();
+else if(!tick()){const timer=setInterval(()=>{if(tick())clearInterval(timer)},250);}
+function tryUnlock(){
+  if(code.value===correctCode) openSite();
+  else {error.textContent='Not quite… try again 🤭';code.select();}
+}
+document.getElementById('unlock').addEventListener('click',tryUnlock);
+code.addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock();});
+</script>
+</body>
+</html>
